@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vegefoods</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/assets/owl.theme.default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hamzaabbas786/cdn/flaticon-vegefoods.css" />
+<link rel="stylesheet" href="css/flaticon.css">
+
+  <style>
+    body, html {
+      margin: 0;
+     padding-top: 0px; 
+      overflow-x: hidden;
+       scroll-behavior: smooth;
+  max-width: 100%;
+    }
+    .top-bar {
+      background-color: #8cc63f;
+      color: white;
+      font-size: 14px;
+      padding: 8px 0;
+    }
+    .top-bar i {
+      margin-right: 5px;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      color: #8cc63f;
+      font-size: 26px;
+    }
+    .navbar-brand:hover {
+      color: #8cc63f;
+    }
+    .nav-link {
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .cart-icon {
+      font-weight: 600;
+    }
+    .hero-wrap {
+  height: 400px;
+  position: relative;
+  background-size: cover;
+  background-position: center center;
+}
+
+.hero-wrap .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-wrap .slider-text {
+  height: 400px;
+}
+
+.breadcrumbs {
+  color: #fff;
+  font-size: 16px;
+}
+
+.breadcrumbs a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.bread {
+  font-size: 50px;
+  font-weight: 700;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .hero-wrap {
+    height: 300px;
+  }
+
+  .hero-wrap .slider-text {
+    height: 300px;
+  }
+
+  .bread {
+    font-size: 32px;
+  }
+}
+
+.product {
+  position: relative;
+  border: 1px solid #f2f2f2;
+  padding: 10px;
+  margin-bottom: 30px;
+  transition: all 0.3s ease-in-out;
+}
+
+.img-prod {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.img-prod img {
+  width: 100%;
+  transition: transform 0.3s;
+}
+
+.product:hover .img-prod img {
+  transform: scale(1.05);
+}
+
+.discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #8bc34a;
+  color: #fff;
+  padding: 2px 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.text h3 a {
+  color: #000;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.price {
+  margin-top: 5px;
+  font-size: 16px;
+  color: #8bc34a;
+}
+
+.price del {
+  color: #999;
+  margin-right: 5px;
+}
+
+.icons {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+  background: #8bc34a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.product:hover .icons {
+  opacity: 1;
+}
+.deal-section {
+  background-size: cover;
+  background-position: center center;
+  padding: 100px 0;
+  color: #fff;
+  margin-bottom: 30px;
+}
+
+.deal-of-the-day .subheading {
+  font-size: 18px;
+  color: #ffc107;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.deal-of-the-day h2 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.deal-of-the-day p {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #f8f9fa;
+}
+
+.deal-of-the-day h3 a {
+  color: #fff;
+  font-size: 28px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.deal-of-the-day .price {
+  font-size: 24px;
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.deal-of-the-day .price a {
+  color: #fff;
+  margin-left: 10px;
+  font-size: 20px;
+}
+
+
+/* Button Styling */
+.btn-primary {
+  background: #28a745;
+  border: none;
+  padding: 10px 20px;
+  color: #fff;
+  text-transform: uppercase;
+  transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #218838;
+  color: #fff;
+}
+
+    .subscribe-form .form-control {
+  border-radius:  0 0 0 0 ;
+  height: 50px;
+  border: 1px solid #ccc;
+  padding-left: 50px;
+  
+}
+
+.subscribe-form .btn {
+  border-radius: 0 0 0 0;
+  height: 50px;
+  transition: background-color 0.3s ease;
+}
+
+.subscribe-form .btn:hover {
+  background-color: #0d6efd; /* Bootstrap primary hover */
+  color: #fff;
+}
+
+/* Footer Styles */
+.ftco-footer {
+  background: #fff;
+
+  padding: 4rem 0 2rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+}
+
+.ftco-footer h5,
+.ftco-footer h6 {
+  font-weight: 600;
+  color: #000;
+  font-size: 20px;
+  margin-bottom: 1rem;
+}
+
+.ftco-footer p,
+.ftco-footer a,
+.ftco-footer li {
+  color: #000;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.ftco-footer a:hover {
+  color: #8BC34A; /* Light green hover effect */
+  text-decoration: none;
+}
+
+.ftco-footer .list-unstyled li {
+  margin-bottom: 0.5rem;
+}
+
+.ftco-footer .social-icons li {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.ftco-footer .social-icons a {
+  background: #f8f8f8;
+  border-radius: 50%;
+  padding: 10px;
+  display: inline-block;
+  color: #000;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.ftco-footer .social-icons a:hover {
+  background: #8BC34A;
+  color: #fff;
+}
+
+.ftco-footer .icon {
+  color: #000;
+  font-size: 16px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Scroll to Top Button */
+.mouse-icon {
+  background: #8BC34A;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-block;
+  line-height: 40px;
+  text-align: center;
+  color: #fff;
+  font-size: 20px;
+  transition: background 0.3s ease;
+}
+
+.mouse-icon:hover {
+  background: #7cb342;
+}
+
+/* Footer Bottom */
+.ftco-footer .text-white-50 {
+  color: #000 !important;
+}
+
+.ftco-footer a.text-white {
+  color: #8BC34A !important;
+  font-weight: 500;
+}
+
+/* Responsive Fixes */
+@media (max-width: 767px) {
+  .ftco-footer {
+    text-align: center;
+  }
+
+  .ftco-footer .col-md-3,
+  .ftco-footer .col-md-2,
+  .ftco-footer .col-md-4 {
+    margin-bottom: 2rem;
+  }
+
+  .ftco-footer .social-icons {
+    justify-content: center;
+  }
+}
+</style>
+<body>
+    
+  <!-- Top Bar -->
+  <div class="container-fluid top-bar text-center">
+    <div class="row">
+      <div class="col-md-4">
+        <i class="bi bi-telephone"></i> + 1235 2355 98
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-send"></i> YOUREMAIL@EMAIL.COM
+      </div>
+      <div class="col-md-4">
+        3–5 BUSINESS DAYS DELIVERY & FREE RETURNS
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#">VEGEFOODS</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">HOME</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="shopDropdown" role="button" data-bs-toggle="dropdown">
+              SHOP
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="shop.html">Shop</a></li>
+              <li><a class="dropdown-item" href="wishlist.html">Wishlist</a></li>
+              <li><a class="dropdown-item" href="single-product.html">SingleProduct</a></li>
+              <li><a class="dropdown-item" href="cart.html">Cart</a></li>
+              <li><a class="dropdown-item" href="checkout.html">Checkout</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">ABOUT</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">BLOG</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">CONTACT</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link cart-icon" href="cart.html"><i class="bi bi-cart"></i> [0]</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="hero-wrap hero-bread" style="background-image: url('bg_1.jpg');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center fadeInUp ftco-animated">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home</a></span> <span>shop</span></p>
+            <h1 class="mb-0 bread">Shop</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <section class="ftco-section">
+  <div class="container">
+    <div class="row justify-content-center mb-5 pb-3">
+      <div class="col-md-7 heading-section text-center">
+        <span class="subheading">Featured Products</span>
+        <h2 class="mb-4">Our Products</h2>
+        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+      </div>
+    </div>
+    <div class="row">
+
+      <!-- Product Card Start -->
+      <div class="col-md-3">
+        <div class="product">
+          <span class="discount">30%</span>
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="product-1.jpg" alt="Bell Pepper">
+            <div class="icons">
+              <a href="#" class="icon"><i class="fas fa-align-justify"></i></a>
+              <a href="#" class="icon"><i class="fas fa-shopping-cart"></i></a>
+              <a href="#" class="icon"><i class="fas fa-heart"></i></a>
+            </div>
+          </a>
+          <div class="text text-center pt-3">
+            <h3><a href="#">BELL PEPPER</a></h3>
+            <p class="price"><del>$120.00</del> <span>$80.00</span></p>
+          </div>
+        </div>
+      </div>
+      <!-- Repeat Below Blocks for More Products -->
+
+      <div class="col-md-3">
+        <div class="product">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="product-2 (1).jpg" alt="Strawberry">
+            <div class="icons">
+              <a href="#" class="icon"><i class="fas fa-align-justify"></i></a>
+              <a href="#" class="icon"><i class="fas fa-shopping-cart"></i></a>
+              <a href="#" class="icon"><i class="fas fa-heart"></i></a>
+            </div>
+          </a>
+          <div class="text text-center pt-3">
+            <h3><a href="#">STRAWBERRY</a></h3>
+            <p class="price"><span>$120.00</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="product">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="product-3.jpg" alt="Green Beans">
+            <div class="icons">
+              <a href="#" class="icon"><i class="fas fa-align-justify"></i></a>
+              <a href="#" class="icon"><i class="fas fa-shopping-cart"></i></a>
+              <a href="#" class="icon"><i class="fas fa-heart"></i></a>
+            </div>
+          </a>
+          <div class="text text-center pt-3">
+            <h3><a href="#">GREEN BEANS</a></h3>
+            <p class="price"><span>$120.00</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="product">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="product-4.jpg" alt="Purple Cabbage">
+            <div class="icons">
+              <a href="#" class="icon"><i class="fas fa-align-justify"></i></a>
+              <a href="#" class="icon"><i class="fas fa-shopping-cart"></i></a>
+              <a href="#" class="icon"><i class="fas fa-heart"></i></a>
+            </div>
+          </a>
+          <div class="text text-center pt-3">
+            <h3><a href="#">PURPLE CABBAGE</a></h3>
+            <p class="price"><span>$120.00</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="product">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="product-5.jpg" alt="Purple Cabbage">
+            <div class="icons">
+              <a href="#" class="icon"><i class="fas fa-align-justify"></i></a>
+              <a href="#" class="icon"><i class="fas fa-shopping-cart"></i></a>
+              <a href="#" class="icon"><i class="fas fa-heart"></i></a>
+            </div>
+          </a>
+          <div class="text text-center pt-3">
+            <h3><a href="#">PURPLE CABBAGE</a></h3>
+            <p class="price"><span>$120.00</span></p>
+          </div>
+        </div>
+      </div><div class="col-md-3">
+        <div class="product">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="product-6.jpg" alt="Purple Cabbage">
+            <div class="icons">
+              <a href="#" class="icon"><i class="fas fa-align-justify"></i></a>
+              <a href="#" class="icon"><i class="fas fa-shopping-cart"></i></a>
+              <a href="#" class="icon"><i class="fas fa-heart"></i></a>
+            </div>
+          </a>
+          <div class="text text-center pt-3">
+            <h3><a href="#">PURPLE CABBAGE</a></h3>
+            <p class="price"><span>$120.00</span></p>
+          </div>
+        </div>
+      </div><div class="col-md-3">
+        <div class="product">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="product-7.jpg" alt="Purple Cabbage">
+            <div class="icons">
+              <a href="#" class="icon"><i class="fas fa-align-justify"></i></a>
+              <a href="#" class="icon"><i class="fas fa-shopping-cart"></i></a>
+              <a href="#" class="icon"><i class="fas fa-heart"></i></a>
+            </div>
+          </a>
+          <div class="text text-center pt-3">
+            <h3><a href="#">PURPLE CABBAGE</a></h3>
+            <p class="price"><span>$120.00</span></p>
+          </div>
+        </div>
+      </div><div class="col-md-3">
+        <div class="product">
+          <a href="#" class="img-prod">
+            <img class="img-fluid" src="product-8.jpg" alt="Purple Cabbage">
+            <div class="icons">
+              <a href="#" class="icon"><i class="fas fa-align-justify"></i></a>
+              <a href="#" class="icon"><i class="fas fa-shopping-cart"></i></a>
+              <a href="#" class="icon"><i class="fas fa-heart"></i></a>
+            </div>
+          </a>
+          <div class="text text-center pt-3">
+            <h3><a href="#">PURPLE CABBAGE</a></h3>
+            <p class="price"><span>$120.00</span></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+<section class="ftco-section ftco-no-pt ftco-no-pb py-5 bg-light">
+  <div class="container py-4">
+    <div class="row d-flex justify-content-center py-5">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h2 class="mb-2 fs-5 fw-bold">Subscribe to our Newsletter</h2>
+        <p class="text-muted">Get e-mail updates about our latest shops and special offers</p>
+      </div>
+      <div class="col-md-6 d-flex align-items-center">
+        <form action="#" class="subscribe-form w-100" onsubmit="return validateEmail(event)">
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Enter email address" id="newsletter-email" required>
+            <button type="submit" class="btn btn-primary px-4">Subscribe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function validateEmail(event) {
+    event.preventDefault();
+    const email = document.getElementById("newsletter-email").value;
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (emailPattern.test(email)) {
+      alert("Thank you for subscribing!");
+      // Optionally clear the input
+      document.getElementById("newsletter-email").value = '';
+    } else {
+      alert("Please enter a valid email address.");
+    }
+  }
+</script>
+
+<footer class="ftco-footer pt-5 pb-4">
+  <div class="container">
+    <!-- Scroll to Top Button -->
+    <div class="row mb-4">
+      <div class="col text-center">
+        <a href="#" class="mouse-icon" onclick="scrollToTop()">
+          <div class="mouse-wheel"><span class="icon-arrow-up"></span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer Columns -->
+    <div class="row mb-5">
+      <!-- Company Info -->
+      <div class="col-md-3">
+        <h5 class="mb-3">Vegefoods</h5>
+        <p>Far far away, behind the word mountains,<br> far from the countries Vokalia and Consonantia.</p>
+        <ul class="list-unstyled d-flex gap-3 mt-3">
+          <li><a href="#" class="text-white fs-5"><i class="bi bi-twitter"></i></a></li>
+          <li><a href="#" class="text-white fs-5"><i class="bi bi-facebook"></i></a></li>
+          <li><a href="#" class="text-white fs-5"><i class="bi bi-instagram"></i></a></li>
+        </ul>
+      </div>
+
+      <!-- Menu -->
+      <div class="col-md-2">
+        <h6 class="mb-3">Menu</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white-50 d-block py-1">Shop</a></li>
+          <li><a href="#" class="text-white-50 d-block py-1">About</a></li>
+          <li><a href="#" class="text-white-50 d-block py-1">Journal</a></li>
+          <li><a href="#" class="text-white-50 d-block py-1">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Help -->
+      <div class="col-md-4">
+        <h6 class="mb-3">Help</h6>
+        <div class="row">
+          <div class="col-6">
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-white-50 d-block py-1">Shipping Information</a></li>
+              <li><a href="#" class="text-white-50 d-block py-1">Returns & Exchange</a></li>
+              <li><a href="#" class="text-white-50 d-block py-1">Terms & Conditions</a></li>
+              <li><a href="#" class="text-white-50 d-block py-1">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div class="col-6">
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-white-50 d-block py-1">FAQs</a></li>
+              <li><a href="#" class="text-white-50 d-block py-1">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-3">
+        <h6 class="mb-3">Have a Questions?</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i>203 Fake St. Mountain <br, San Francisco, USA</li>
+          <li class="mb-2"><i class="bi bi-telephone-fill me-2"></i>+2 392 3929 210</li>
+          <li><i class="bi bi-envelope-fill me-2"></i>info@yourdomain.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="row">
+      <div class="col text-center">
+        <p class="mb-0 text-white-50">
+          &copy; <script>document.write(new Date().getFullYear());</script> All rights reserved |
+          Template by <a href="https://colorlib.com" class="text-white text-decoration-underline" target="_blank">Colorlib</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+</script>
+</body>
+</html>
